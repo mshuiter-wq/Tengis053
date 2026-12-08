@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        #animals {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 5px;
+        }
+        .animal {
+            background-color: red;
+            padding: 5px;
+            min-height: 195px;
+        }
+        .animal h1 {
+            font-size: 15px;
+        }
+        .animal img {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+<div id="animals"></div>
+<script>
+    let animals = document.getElementById("animals");
+    let haih = prompt("nohoin torol bicne uu (jishee n: husky, poodle, labrador)");
+    let url = "https://dog.ceo/api/breed/" + encodeURIComponent(haih.toLowerCase().trim()) + "/images/random/10";
+    fetch(url)
+    .then((res) => res.json())
+    .then((nuur) => {
+        if (nuur.status == "error") {
+            animals.innerHTML = "Олдсонгүй";
+            return;
+        }
+        for (let i = 0; i < nuur.message.length; i++) {
+            animals.innerHTML += `
+            <div class="animal">
+                <h1>${haih}</h1>
+                <img src="${nuur.message[i]}"/>
+            </div>
+            `;
+        }
+    })
+    .catch((err) => {
+        animals.innerHTML = "Алдаа: " + err;
+    });
+</script>
+</body>
+</html>
